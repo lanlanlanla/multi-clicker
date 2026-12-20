@@ -1,0 +1,19 @@
+# 多点轮流连点器 —— 配置文件示例
+# 复制本文件为 multi-clicker-points.txt 后按需修改；
+# 程序运行时会自动读写同目录下的 multi-clicker-points.txt。
+#
+# 参数说明：
+#   interval       坐标间间隔（毫秒，50~60000），未启用「随机间隔」时生效
+#   randomEnabled  是否启用随机间隔：1=启用，0=关闭
+#   randomDelay    随机延时上限（毫秒，10~60000），启用时每次等待在 1~randomDelay 之间随机
+#   startDelay     点开始后的倒计时秒数（0~60），用于把目标窗口切到前台
+#   rounds         轮数，0=无限循环
+# 坐标：
+#   每行一个 x,y（也可以空格分隔），从上到下依次点击；# 开头的行为注释
+interval=600
+randomEnabled=1
+randomDelay=200
+startDelay=3
+rounds=0
+400,300
+800,500
