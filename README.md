@@ -70,6 +70,8 @@ multi-clicker/
 │   └── MANIFEST.MF                       # jar 清单（Main-Class / Class-Path）
 ├── multi-clicker-points.example.txt      # 配置文件示例
 ├── docs/PRD.md                           # 产品需求文档
+├── licenses/                             # 第三方许可证全文（JNativeHook、OpenJDK）
+├── THIRD-PARTY-NOTICES.md                # 第三方组件与许可声明
 ├── .gitignore / .gitattributes
 ├── LICENSE
 └── README.md
@@ -96,12 +98,20 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts\build.ps1 -Portable
 - 坐标是屏幕绝对像素坐标：改变分辨率、缩放或窗口位置后需要重新拾取
 - 程序启动时默认置顶 5 秒方便找到窗口，之后自动取消置顶；点开始后自动最小化
 - 连点时会占用鼠标，随时按 `F6` 或点【停止】中断
-- 请自行确认使用场景符合目标软件 / 平台的使用条款
 
-## 第三方依赖
+## 合法使用与免责声明
 
-- [JNativeHook](https://github.com/kwhat/jnativehook) 2.2.2 —— 全局键盘监听（LGPL-3.0），`lib/` 下为官方发布文件
+- 本项目是**通用桌面自动化工具**（模拟鼠标点击），不针对任何特定软件，不包含破解、绕过授权、外挂、注入或规避检测等功能
+- 请在**你有权操作的环境**中使用，并自行确保使用行为符合目标软件 / 平台的服务条款及适用法律法规；因使用本项目产生的任何后果由使用者自行承担
+- 本软件按 **“AS IS”** 提供，不附带任何明示或默示的担保（详见 [LICENSE](LICENSE)）
+- 如你是权利人并认为本项目内容侵犯了你的合法权益，请通过 GitHub Issues 联系，我们会及时处理
+
+## 第三方依赖与许可
+
+- [JNativeHook](https://github.com/kwhat/jnativehook) 2.2.2 —— 全局键盘监听，上游为 GPL-3.0 / LGPL-3.0 双许可，本项目按 **LGPL-3.0** 使用；`lib/` 下为官方发布原文件，未作修改；许可证全文见 [`licenses/`](licenses/)
+- 便携版 exe 内含 OpenJDK 17 运行时，GPL v2 + Classpath Exception，许可文本见 [`licenses/openjdk/`](licenses/openjdk/)
+- 完整声明见 [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md)
 
 ## License
 
-[MIT](LICENSE) © 2026 lanlanlanla
+本项目自身代码以 [MIT](LICENSE) 许可发布 © 2026 lanlanlanla。第三方组件适用其各自的许可证，详见 [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md)。
