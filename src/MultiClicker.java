@@ -104,7 +104,7 @@ public class MultiClicker extends JFrame {
         center.add(pointsLabel);
 
         pointsArea.setFont(new Font(Font.MONOSPACED, Font.PLAIN, 14));
-        pointsArea.setText("779,848");
+        pointsArea.setText("400,300");
         JScrollPane pointsScroll = new JScrollPane(pointsArea);
         pointsScroll.setAlignmentX(Component.LEFT_ALIGNMENT);
         center.add(pointsScroll);
