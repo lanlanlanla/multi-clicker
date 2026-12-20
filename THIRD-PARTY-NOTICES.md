@@ -1,41 +1,70 @@
-# 第三方组件与许可声明（Third-Party Notices）
+# Third-Party Notices
 
-本项目自身编写的代码（`src/`、`launcher/`、`scripts/` 及文档）以 **MIT License** 发布，全文见 [`LICENSE`](LICENSE)。
+This software incorporates material from third parties.
 
-本项目使用或分发了以下第三方组件。它们版权归各自作者所有，适用各自的许可证；MIT 许可证不覆盖这些组件。
+MultiClicker's own source code, launcher, build scripts and documentation are
+licensed under the MIT License. See [LICENSE](LICENSE).
 
-## 1. JNativeHook 2.2.2
+---
 
-| 项 | 内容 |
-| --- | --- |
-| 项目主页 | https://github.com/kwhat/jnativehook |
-| 版权 | Copyright (C) 2006-2021 Alexander Barker 及贡献者，见 [`licenses/JNativeHook-AUTHORS`](licenses/JNativeHook-AUTHORS) |
-| 许可证 | GNU GPL v3.0 / LGPL v3.0 双许可；本项目依据 **LGPL-3.0** 使用 |
-| 用途 | 全局键盘监听（F6 / F8 热键） |
-| 分发文件 | `lib/jnativehook.jar`、`lib/JNativeHook-2.2.2.x86_64.dll`，均为官方发布原文件，**未作任何修改**（jar 的 SHA-1 与 Maven Central `com.github.kwhat:jnativehook:2.2.2` 一致） |
-| 许可证全文 | [`licenses/COPYING.md`](licenses/COPYING.md)（GPL-3.0）、[`licenses/COPYING.LESSER.md`](licenses/COPYING.LESSER.md)（LGPL-3.0 附加许可） |
-| 对应源码 | https://github.com/kwhat/jnativehook/tree/2.2.2 |
+## JNativeHook 2.2.2
 
-本项目只在运行时调用 JNativeHook 的公开接口，没有修改该库。如需替换或重新链接该库：源码运行方式下，直接替换 `lib/` 下两个文件后重新启动即可；便携版中该库位于 `%LOCALAPPDATA%\MultiClicker\app-1.0.1\app\`（`multi-clicker.jar` 与 `lib\jnativehook.jar`、`lib\JNativeHook-2.2.2.x86_64.dll`），也可修改后使用 `scripts/build.ps1` 重新构建。
+Source: https://github.com/kwhat/jnativehook (tag `2.2.2`)
 
-## 2. OpenJDK 17 运行时（仅便携版 exe 内含）
+Copyright (C) 2006-2021 Alexander Barker and contributors.
+See [licenses/JNativeHook-AUTHORS](licenses/JNativeHook-AUTHORS).
 
-便携版 `MultiClicker-Portable.exe` 通过 JDK 自带的 `jpackage` 打包，内嵌一个 OpenJDK 17 运行时。
+License: GNU Lesser General Public License v3.0 or later (LGPL-3.0-or-later).
+Upstream is dual-licensed under GPL-3.0 and LGPL-3.0; this project uses it
+under the LGPL-3.0 option.
 
-| 项 | 内容 |
-| --- | --- |
-| 许可证 | GPL v2 + Classpath Exception |
-| 许可证副本 | [`licenses/openjdk/`](licenses/openjdk/)（`GPLv2-LICENSE.txt`、`ASSEMBLY_EXCEPTION.txt`、`ADDITIONAL_LICENSE_INFO.txt`）；便携版首次运行解压后，同一套文本也位于 `runtime/legal/java.base/` |
-| 源码 | https://openjdk.org/ （各发行版源码如 https://github.com/adoptium/temurin17-binaries ） |
+Distributed files (unmodified official release binaries):
 
-本项目没有修改 OpenJDK 运行时，只是将其与程序一同打包分发。
+- `lib/jnativehook.jar` — SHA-1 `183dd1fb8927b008761802bb402629d5749b15d0`,
+  matches Maven Central `com.github.kwhat:jnativehook:2.2.2`
+- `lib/JNativeHook-2.2.2.x86_64.dll`
 
-## 3. .NET Framework（仅构建期与启动器）
+License texts: [licenses/COPYING.md](licenses/COPYING.md) (GPL-3.0),
+[licenses/COPYING.LESSER.md](licenses/COPYING.LESSER.md) (LGPL-3.0 additional permissions).
 
-`launcher/launcher.cs` 使用 Windows 自带的 .NET Framework（`csc.exe` 与系统类库）编译，没有再分发 .NET Framework 本身；启动器源码属本项目，按 MIT 许可发布。
+The library is used unmodified as a separate component. To replace or relink it,
+replace the two files under `lib/` (source layout) or the corresponding files under
+`%LOCALAPPDATA%\MultiClicker\app-1.0.1\app\` (portable exe), or modify them and
+rebuild with `scripts/build.ps1`.
 
-## 合法使用提示
+---
 
-本项目是通用桌面自动化工具（模拟鼠标点击），不针对任何特定软件，不包含破解、绕过授权、外挂、注入或规避检测等功能。请在你有权操作的环境中使用，并自行确保使用行为符合目标软件 / 平台的服务条款及适用法律法规；软件按 “AS IS” 提供，不附带任何明示或默示担保（详见 [`LICENSE`](LICENSE)）。
+## OpenJDK 17 Runtime
 
-如你是权利人并认为本项目内容侵犯了你的合法权益，请通过 GitHub Issues 联系，我们会及时处理。
+Bundled with the portable executable `MultiClicker-Portable.exe` only
+(created by JDK `jpackage`).
+
+Source: https://openjdk.org/ (builds, e.g. https://github.com/adoptium/temurin17-binaries)
+
+License: GNU General Public License v2 with the Classpath Exception
+(SPDX: `GPL-2.0-only WITH Classpath-exception-2.0`).
+
+License texts: [licenses/openjdk/](licenses/openjdk/)
+(`GPLv2-LICENSE.txt`, `ASSEMBLY_EXCEPTION.txt`, `ADDITIONAL_LICENSE_INFO.txt`).
+The same texts are also included in the extracted runtime under
+`runtime/legal/java.base/` in the portable runtime directory.
+
+The runtime is redistributed unmodified.
+
+---
+
+## .NET Framework (launcher, build-time only)
+
+`launcher/launcher.cs` is compiled with `csc.exe` against the .NET Framework
+that ships with Windows. The .NET Framework itself is not redistributed; the
+launcher source is part of this project and is licensed under the MIT License.
+
+---
+
+## Disclaimer
+
+MultiClicker is a general-purpose desktop automation tool (simulated mouse
+input). Use it only in environments you are authorized to operate, and comply
+with the terms of service of any software or platform involved and with
+applicable laws. The software is provided "AS IS", without warranty of any
+kind; see [LICENSE](LICENSE).
