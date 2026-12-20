@@ -14,7 +14,10 @@ using System.Windows.Forms;
 
 static class Program
 {
-    private const string AppVersion = "1.0.0";
+    // 缓存目录版本：解压目录为 %LOCALAPPDATA%\MultiClicker\app-<AppVersion>。
+    // 只要内嵌的 app.zip 内容变了就必须递增，避免复用旧目录里的旧版程序（app-1.0.0 曾残留过键3版）。
+    private const string AppVersion = "1.0.1";
+    private const string LegacyCacheVersion = "1.0.0";
 
     [STAThread]
     private static void Main()
@@ -24,12 +27,14 @@ static class Program
                 "MultiClicker");
         string appDir = Path.Combine(baseDir, "app-" + AppVersion);
         string appExe = Path.Combine(appDir, "MultiClicker.exe");
+        string appJar = Path.Combine(appDir, "app", "multi-clicker.jar");
 
         try
         {
-            if (!File.Exists(appExe))
+            if (!File.Exists(appExe) || !File.Exists(appJar))
             {
                 ExtractWithProgress(baseDir, appDir);
+                MigrateLegacyConfig(baseDir, appDir);
             }
             Process.Start(new ProcessStartInfo
             {
@@ -42,6 +47,24 @@ static class Program
         {
             MessageBox.Show("启动失败：" + ex.Message, "多点轮流连点器",
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
+        }
+    }
+
+    /// <summary>旧缓存目录里的坐标配置拷贝到新缓存目录，避免升级后首次启动配置丢失</summary>
+    private static void MigrateLegacyConfig(string baseDir, string appDir)
+    {
+        try
+        {
+            string legacy = Path.Combine(baseDir, "app-" + LegacyCacheVersion, "multi-clicker-points.txt");
+            string target = Path.Combine(appDir, "multi-clicker-points.txt");
+            if (File.Exists(legacy) && !File.Exists(target))
+            {
+                File.Copy(legacy, target);
+            }
+        }
+        catch (Exception)
+        {
+            // 配置迁移失败不影响启动
         }
     }
 

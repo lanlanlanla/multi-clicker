@@ -49,7 +49,7 @@
 | 桌面端（Windows） | 配置持久化 | 自动保存/加载 | 启动时载入、点开始时与关闭窗口时保存坐标与参数 | P0 | `multi-clicker-points.txt`，UTF-8 |
 | 桌面端（Windows） | 配置持久化 | 异常容错 | 配置文件缺失或损坏时忽略并使用默认值 | P1 | 不阻断启动 |
 | 桌面端（Windows） | 分发部署 | 源码启动脚本 | 双击 `scripts\start.bat` 自动编译（首次）并运行 | P1 | 需要 JDK 17+ |
-| 桌面端（Windows） | 分发部署 | 便携版 exe | 单文件 `MultiClicker-Portable.exe`，首次运行解压内置运行环境到 `%LOCALAPPDATA%\MultiClicker\app-1.0.0\` | P1 | jpackage app-image + C# 启动器 |
+| 桌面端（Windows） | 分发部署 | 便携版 exe | 单文件 `MultiClicker-Portable.exe`，首次运行解压内置运行环境到 `%LOCALAPPDATA%\MultiClicker\app-1.0.1\`，并迁移旧缓存目录的坐标配置 | P1 | jpackage app-image + C# 启动器；缓存目录名按 `AppVersion` 区分，内容更新须递增 |
 | 桌面端（Windows） | 分发部署 | 一键构建脚本 | `scripts/build.ps1` 完成编译 → jar → jpackage → 便携 exe | P2 | 构建产物不入库 |
 
 ## 3. 主业务流程

@@ -41,7 +41,7 @@
 
 到 [Releases](../../releases) 下载 `MultiClicker-Portable.exe`，双击即用：
 
-- 首次启动会把内置运行环境解压到 `%LOCALAPPDATA%\MultiClicker\app-1.0.0\`
+- 首次启动会把内置运行环境解压到 `%LOCALAPPDATA%\MultiClicker\app-1.0.1\`（升级时旧缓存目录不再复用，`app-1.0.0` 下的坐标配置会自动迁移）
 - 配置文件 `multi-clicker-points.txt` 保存在解压目录中（与 `MultiClicker.exe` 同级）
 
 ## 配置文件
